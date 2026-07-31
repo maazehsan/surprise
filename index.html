@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise For You</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating hearts + soft glow background -->
+  <div class="bg-glow"></div>
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <!-- Progress dots -->
+  <div class="progress" id="progress">
+    <span class="dot" data-step="0"></span>
+    <span class="dot" data-step="1"></span>
+    <span class="dot" data-step="2"></span>
+    <span class="dot" data-step="3"></span>
+  </div>
+
+  <main class="stage">
+
+    <!-- INTRO -->
+    <section class="screen active" id="screen-intro">
+      <div class="seal">💌</div>
+      <p class="eyebrow">for the girlfriend of the year</p>
+      <h1 class="title">A little surprise<br>made just for you</h1>
+      <p class="subtitle">Answer a few (very important) questions to unlock it.</p>
+      <button class="btn-primary" onclick="goTo('q1')">
+        <span>Open it</span>
+        <span class="btn-heart">♡</span>
+      </button>
+    </section>
+
+    <!-- QUESTION 1 -->
+    <section class="screen" id="screen-q1">
+      <p class="eyebrow">Question 1 of 3</p>
+      <h2 class="question">How much do I love you?</h2>
+      <div class="options">
+        <button class="opt" onclick="answer('q1a')">A lot</button>
+        <button class="opt" onclick="answer('q1b')">More than Chocolate</button>
+        <button class="opt" onclick="answer('q1c')">More than the world itself</button>
+      </div>
+    </section>
+
+    <section class="screen answer-screen" id="screen-q1a">
+      <div class="icon-pop">🥰</div>
+      <h2 class="answer-title">Try infinitely more than that.</h2>
+      <p class="answer-text">"A lot" doesn't even come close, honestly.</p>
+      <button class="btn-secondary" onclick="goTo('q2')">Next question</button>
+    </section>
+
+    <section class="screen answer-screen" id="screen-q1b">
+      <div class="icon-pop">💗</div>
+      <h2 class="answer-title">And that's saying a LOT.</h2>
+      <p class="answer-text">You know how serious I am about chocolates.</p>
+      <button class="btn-secondary" onclick="goTo('q2')">Next question</button>
+    </section>
+
+    <section class="screen answer-screen" id="screen-q1c">
+      <div class="icon-pop">🌍</div>
+      <h2 class="answer-title">Close... now double it.</h2>
+      <p class="answer-text">And back again. On repeat. Forever.</p>
+      <button class="btn-secondary" onclick="goTo('q2')">Next question</button>
+    </section>
+
+    <!-- QUESTION 2 -->
+    <section class="screen" id="screen-q2">
+      <p class="eyebrow">Question 2 of 3</p>
+      <h2 class="question">What's my favorite part of us?</h2>
+      <div class="options">
+        <button class="opt" onclick="answer('q2a')">Sending Reels</button>
+        <button class="opt" onclick="answer('q2b')">Just talking to you</button>
+        <button class="opt" onclick="answer('q2c')">Honestly, all of it</button>
+      </div>
+    </section>
+
+    <section class="screen answer-screen" id="screen-q2a">
+      <div class="icon-pop">😂💕</div>
+      <h2 class="answer-title">Correct. Obviously.</h2>
+      <p class="answer-text">We are just busy planning our fuuture.</p>
+      <button class="btn-secondary" onclick="goTo('q3')">Next question</button>
+    </section>
+
+    <section class="screen answer-screen" id="screen-q2b">
+      <div class="icon-pop">💬💗</div>
+      <h2 class="answer-title">Also correct.</h2>
+      <p class="answer-text">I could talk to you for hours and lose track of time.</p>
+      <button class="btn-secondary" onclick="goTo('q3')">Next question</button>
+    </section>
+
+    <section class="screen answer-screen" id="screen-q2c">
+      <div class="icon-pop">💬💗</div>
+      <h2 class="answer-title">The real answer.</h2>
+      <p class="answer-text">Every bit of it. Even the boring parts.</p>
+      <button class="btn-secondary" onclick="goTo('q3')">Next question</button>
+    </section>
+
+    <!-- QUESTION 3 -->
+    <section class="screen" id="screen-q3">
+      <p class="eyebrow">Last question</p>
+      <h2 class="question">What's today?</h2>
+      <div class="options">
+        <button class="opt" onclick="wrongAnswer(this)">Just a regular day</button>
+        <button class="opt" onclick="wrongAnswer(this)">Saturday</button>
+        <button class="opt" onclick="goTo('finale')">Girlfriend's Day! 🎉</button>
+      </div>
+      <p class="hint" id="hint">psst... try again</p>
+    </section>
+
+    <!-- FINALE -->
+    <section class="screen finale" id="screen-finale">
+      <div class="confetti-layer" id="confettiLayer"></div>
+      <div class="seal big">💖</div>
+      <p class="eyebrow">Happy</p>
+      <h1 class="finale-title">Girlfriend's Day,<br><span class="name">Dear Ayesha</span></h1>
+      <p class="letter">
+      From the moment you walked into my life, everything just made more sense. You have this way of turning ordinary days into moments I actually want to remember — the random laughs, the late-night talks, the way you know exactly what to say when I need it most. I don't tell you enough how much you mean to me, so today, I want you to know: you're my favorite person, my best friend, and the love of my life, all wrapped into one. Thank you for choosing me, for loving me exactly as I am, and for making every day a little brighter just by being in it. Here's to us, and to many, many more Girlfriend's Days to come.
+      </p>
+      <p class="signature">Forever yours,<br><span class="myname">Maaz Ehsan</span></p>
+    </section>
+
+  </main>
+
+<script>
+  const screens = document.querySelectorAll('.screen');
+  const dots = document.querySelectorAll('.dot');
+  const progress = document.getElementById('progress');
+
+  const stepMap = {
+    'screen-intro': 0,
+    'screen-q1': 0, 'screen-q1a': 0, 'screen-q1b': 0, 'screen-q1c': 0,
+    'screen-q2': 1, 'screen-q2a': 1, 'screen-q2b': 1, 'screen-q2c': 1,
+    'screen-q3': 2,
+    'screen-finale': 3
+  };
+
+  function setScreen(id) {
+    screens.forEach(s => s.classList.remove('active'));
+    const target = document.getElementById('screen-' + id) || document.getElementById(id);
+    if (target) target.classList.add('active');
+
+    const key = target.id;
+    const step = stepMap[key] ?? 0;
+    dots.forEach(d => d.classList.remove('done', 'current'));
+    dots.forEach(d => {
+      const dStep = parseInt(d.dataset.step, 10);
+      if (dStep < step) d.classList.add('done');
+      if (dStep === step) d.classList.add('current');
+    });
+
+    if (key === 'screen-intro') {
+      progress.classList.remove('visible');
+    } else {
+      progress.classList.add('visible');
+    }
+
+    if (key === 'screen-finale') {
+      burstConfetti();
+    }
+  }
+
+  function goTo(id) { setScreen(id); }
+  function answer(id) { setScreen(id); }
+
+  function wrongAnswer(btn) {
+    btn.classList.add('shake');
+    const hint = document.getElementById('hint');
+    hint.classList.add('show');
+    setTimeout(() => btn.classList.remove('shake'), 500);
+  }
+
+  // Floating background hearts
+  const bgHearts = document.getElementById('bgHearts');
+  const heartChars = ['♥', '♡', '💗', '💕'];
+  function spawnHeart() {
+    const h = document.createElement('span');
+    h.className = 'floating-heart';
+    h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    const size = 12 + Math.random() * 22;
+    h.style.fontSize = size + 'px';
+    h.style.animationDuration = (8 + Math.random() * 8) + 's';
+    h.style.opacity = 0.25 + Math.random() * 0.5;
+    bgHearts.appendChild(h);
+    setTimeout(() => h.remove(), 17000);
+  }
+  setInterval(spawnHeart, 700);
+  for (let i = 0; i < 8; i++) setTimeout(spawnHeart, i * 300);
+
+  // Confetti / heart burst for finale
+  const confettiLayer = document.getElementById('confettiLayer');
+  const confettiChars = ['💖', '💕', '✨', '💗', '🎉', '♥'];
+  function burstConfetti() {
+    confettiLayer.innerHTML = '';
+    const count = 40;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'confetti-piece';
+      p.textContent = confettiChars[Math.floor(Math.random() * confettiChars.length)];
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDelay = (Math.random() * 0.8) + 's';
+      p.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+      p.style.fontSize = (14 + Math.random() * 18) + 'px';
+      confettiLayer.appendChild(p);
+    }
+    setTimeout(() => { confettiLayer.innerHTML = ''; }, 5000);
+  }
+
+  setScreen('intro');
+</script>
+
+</body>
+</html>
